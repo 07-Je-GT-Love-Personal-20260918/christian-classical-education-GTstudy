@@ -42,7 +42,9 @@ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){const t=doc
 nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)toc(false)});
 const links=$$('#toc a:not(.sub)');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('current',a.hash==='#'+e.target.id))}})},{rootMargin:'-15% 0px -70% 0px'});sections.forEach(s=>observer.observe(s))}
-function progress(){const h=document.documentElement;const d=h.scrollHeight-h.clientHeight;$('#progress').style.width=(d>0?100*h.scrollTop/d:0)+'%'}window.addEventListener('scroll',progress,{passive:true});progress();
+let progressPending=false;
+function progress(){const h=document.documentElement,d=h.scrollHeight-h.clientHeight;$('#progress').style.transform='scaleX('+(d>0?h.scrollTop/d:0)+')';progressPending=false}
+window.addEventListener('scroll',()=>{if(!progressPending){progressPending=true;window.requestAnimationFrame(progress)}},{passive:true});progress();
 $('#backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 let memoryIndex=0;function renderMemory(){const t=DATA.recall[memoryIndex];$('#memoryCount').textContent=(memoryIndex+1)+' / '+DATA.recall.length;$('#memoryQuestion').textContent=t[0];$('#memoryAnswer').textContent=t[1];$('#memoryAnswer').hidden=true;$('#revealMemory').textContent='查看答案';$('#revealMemory').setAttribute('aria-expanded','false')}
 $('#revealMemory').addEventListener('click',()=>{const a=$('#memoryAnswer');a.hidden=!a.hidden;$('#revealMemory').textContent=a.hidden?'查看答案':'收起答案';$('#revealMemory').setAttribute('aria-expanded',String(!a.hidden))});
@@ -54,8 +56,8 @@ function stopLearn(){clearInterval(learnTimer);learnTimer=null;$('#learnPlay').t
 $$('[data-learn]').forEach(b=>b.addEventListener('click',()=>{stopLearn();learnStep(Number(b.dataset.learn))}));
 $('#learnPlay').addEventListener('click',()=>{if(learnTimer){stopLearn();return}learnStep(0);$('#learnPlay').textContent='Ⅱ 暂停';$('#learnPlay').setAttribute('aria-pressed','true');learnTimer=setInterval(()=>{if(learnIndex===3){stopLearn();return}learnStep(learnIndex+1)},5000)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLearn()});
-const searchSections=sections.filter(s=>s.id!=='reading'&&s.id!=='sources');
-$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),out=$('#searchResults');out.replaceChildren();if(q.length<1){$('#searchStatus').textContent='输入关键词，如“三艺”“课程”“恩典”。';return}const results=searchSections.filter(s=>s.textContent.toLowerCase().includes(q));$('#searchStatus').textContent='找到 '+results.length+' 个相关章节';results.forEach(s=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;li.append(a);out.append(li)})});
+const searchSections=sections.filter(s=>s.id!=='reading'&&s.id!=='sources');const searchIndex=new Map(searchSections.map(s=>[s,s.textContent.toLowerCase()]));
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),out=$('#searchResults');out.replaceChildren();if(q.length<1){$('#searchStatus').textContent='输入关键词，如“三艺”“课程”“恩典”。';return}const results=searchSections.filter(s=>searchIndex.get(s).includes(q));$('#searchStatus').textContent='找到 '+results.length+' 个相关章节';results.forEach(s=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;li.append(a);out.append(li)})});
 let treeIndex=0,treeTimer=null;
 function treeStep(i){treeIndex=i;$$('[data-tree]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tree)===i)));$('#treeDetail').textContent=DATA.tree[i][3]}
 function stopTree(){clearInterval(treeTimer);treeTimer=null;$('#treePlay').textContent='▶ 沿树读一遍';$('#treePlay').setAttribute('aria-pressed','false')}
