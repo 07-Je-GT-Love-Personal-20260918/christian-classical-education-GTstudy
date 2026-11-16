@@ -1,3 +1,45 @@
+# 基督教古典教育 · 自由教育传统 · GTstudy
+
+当前发布标识：**classical-education-20261114-v8-GTstudy**（2026-11-14，Asia/Taipei）。
+
+## 公开地址
+
+- GitHub Pages：https://07-je-gt-love-personal-20260918.github.io/christian-classical-education-GTstudy/
+- Surge：https://classical-education-20261114-v8-gtstudy.surge.sh/
+- Vercel：https://classical-education-20261114-v8-gtstudy.vercel.app/
+- 源码：https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy
+
+DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，不创建替代仓库。
+
+## v8 更新
+
+- 增加历史问题时间线、文化情景卡、课堂检验流程、圣经神学与圣约教育分析。
+- 三份普世信经的历史、结构、异同比较；三项联合信条阅读路径。
+- CCI 官方中文原文入口与本站原创背诵提纲分开。没有全文转载许可，不复制现代中文译文、不用其他译本冒充；没有声称读完该站全部内容。
+- 五种地图入口：Google、OpenStreetMap 内嵌；Bing、Apple、GeoHack 官方新窗口。离线 SVG 始终保留。在线地图受地区、网络、服务商限制，不保证全球无故障。
+- 六种段落笔记样式，导入/导出 JSON；文本变化时不跳到错误段落。笔记保存在浏览器，域名迁移请先在旧站导出、再在新站导入。
+- 小屏笔记面板越界修复，打开笔记时收起导航；轻量局部过渡、减少动画支持。
+- 20 个学习区段、31 项核心与关联书目、四级编号目录、可隐藏页眉与可调宽目录。
+
+## 恢复点与运维
+
+更新前 v7 保存为 tag/release：`v7-snapshot-20261114-before-GTstudy`，原提交 `2d189eab452931d33c7992d03e6967a20d5b6ccc`。
+可从 Releases 下载完整源码，或在新分支检出标签；重新构建后再部署。不要强制覆盖历史。
+
+构建：`python build.py`。生成 `public/index.html` 与 `docs/index.html`，二者相同。
+GitHub Pages 从 main 分支 /docs 发布。Surge 发布 public；Vercel 使用现有项目、静态输出 public。
+Surge/Vercel 本次通过 API 发布，并未配置 Git 自动部署。凭据不在仓库中。
+验证记录见 [QA.md](QA.md)。
+
+## 内容边界
+
+主读 Kevin Clark 与 Ravi Jain 的《自由教育传统》。已有资料支持范式和目录解读，但没有全书正文，不声称逐页重建原著。31 项书目不是所有相关出版物的穷尽目录。未确认的译者、中文版本及年份明确标注。
+本版未制作视频文件；动态图与交互采用本地 SVG/CSS/JavaScript，不依赖外部视频加载。
+
+---
+
+以下保留历次版本记录及旧地址（旧站不代表 v8）：
+
 # 自由教育传统｜基督教古典教育哲学深读
 
 2026-10-23 v7。主读 Kevin Clark 与 Ravi Jain 的 The Liberal Arts Tradition。
