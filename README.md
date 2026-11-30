@@ -1,15 +1,26 @@
 # 基督教古典教育 · 自由教育传统 · GTstudy
 
-当前发布标识：**classical-education-20261114-v8-GTstudy**（2026-11-14，Asia/Taipei）。
+当前发布标识：**classical-education-20261130-v9-GTstudy**（2026-11-30，Asia/Taipei）。
 
 ## 公开地址
 
 - GitHub Pages：https://07-je-gt-love-personal-20260918.github.io/christian-classical-education-GTstudy/
-- Surge：https://classical-education-20261114-v8-gtstudy.surge.sh/
-- Vercel：https://classical-education-20261114-v8-gtstudy.vercel.app/
+- Surge：https://classical-education-20261130-v9-gtstudy.surge.sh/
+- Vercel：https://classical-education-20261130-v9-gtstudy.vercel.app/
 - 源码：https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy
 
 DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，不创建替代仓库。
+
+## v9 更新
+
+- 21个学习区段：新增历史文化读图、1559/1563/1618—1619问题时间线、学习证据量表、每周四问复盘。
+- 原创花园四幕情景动画：观察、技艺、判断、责任；手动切换或主动播放，后台暂停，不下载视频。
+- 全页经文引用按钮：短段使用RCUVSS简体上帝版（和合本修订版2010），共40节；罗8:20—21沿用来源的合并显示。再次点击、外部点击、Esc和页面滚动关闭。整章引用提供同译本章节入口，不在弹窗复制整章。
+- 经文随HTML保存，查看短段无需联网；保存来源链接及香港圣经公会版权声明。有限引用条款参香港圣经公会《活学圣经》版权页（Biblia公开预览）；未收录整卷。
+- 修正年代“约5—6世纪”与“约1120年代”误识别；按文档可用宽度限制弹窗边界。
+- 保留五种地图入口、离线地图、目录拖宽与折叠、页眉隐藏、六种笔记标记和JSON备份。
+- 性能：新增交互无框架、无第三方脚本；事件委托，短过渡，主动播放，减少动态支持。没有声称达到所有设备上的固定帧率。
+- 信经仍为CCI官方原文入口、原创比较及背诵提纲；未取得现代中文译文全文转载许可，未提供本站全文复制版。书目仍为31项精选，不声称穷尽全部出版物。
 
 ## v8 更新
 
@@ -22,6 +33,13 @@ DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，
 - 20 个学习区段、31 项核心与关联书目、四级编号目录、可隐藏页眉与可调宽目录。
 
 ## 恢复点与运维
+
+更新前 v8 保存为 tag/release：`v8-snapshot-20261130-before-v9-GTstudy`，提交 `53f2119eec544e684f5057c97b817ff92e90ed39`。更新不更改仓库名称或ID。
+
+上版地址保留记录：
+- https://classical-education-20261114-v8-gtstudy.surge.sh/
+- https://classical-education-20261114-v8-gtstudy.vercel.app/
+
 
 更新前 v7 保存为 tag/release：`v7-snapshot-20261114-before-GTstudy`，原提交 `2d189eab452931d33c7992d03e6967a20d5b6ccc`。
 可从 Releases 下载完整源码，或在新分支检出标签；重新构建后再部署。不要强制覆盖历史。
