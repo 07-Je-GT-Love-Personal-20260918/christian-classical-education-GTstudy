@@ -1,15 +1,27 @@
 # 基督教古典教育 · 自由教育传统 · GTstudy
 
-当前发布标识：**classical-education-20261201-v10-GTstudy**（2026-12-01，Asia/Taipei）。
+当前发布标识：**classical-education-20261201-v11-GTstudy**（2026-12-01，Asia/Taipei）。
 
 ## 公开地址
 
 - GitHub Pages：https://07-je-gt-love-personal-20260918.github.io/christian-classical-education-GTstudy/
-- Surge：https://classical-education-20261201-v10-gtstudy.surge.sh/
-- Vercel：https://classical-education-20261201-v10-gtstudy.vercel.app/
+- Surge：https://classical-education-20261201-v11-gtstudy.surge.sh/
+- Vercel：https://classical-education-20261201-v11-gtstudy.vercel.app/
 - 源码：https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy
 
 DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，不创建替代仓库。
+
+## v11 编辑重构
+
+- 首页以“学习怎样成为智慧”为主问题，采用五章阅读路线和一个课堂案例。深读依次处理教育目的、全书框架、历史传统、课堂检验与原典书目。旧版章节锚点转入深读页，原书目录、附录和延伸书目按需展开。
+- 重写教育本质与圣约教导两节。用同一份学生作品区分观察、判断与责任，连接救赎故事和学校实践。认信分析附所依据的要理问答、信条和经文入口。
+- 重做轻色、深色、版式、图标、目录及章节跳转。深读页保留 23 节、22 组五模式记忆地图、六地历史地图、六份 CCI 原典、和合本修订版 2010 经文卡与六种笔记标记。
+- 首页独立为轻量静态页面，延后全文和书目搜索索引，使用原生文档滚动和 CSS 滚动进度，地图、短片继续按需加载。
+- 构建将主页、深读、三份信经清洁版和联合信条原典库共六页同步生成到 `public/` 和 `docs/`。
+
+## v10 恢复点
+
+[v10-snapshot-20261201-before-v11-GTstudy](https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy/releases/tag/v10-snapshot-20261201-before-v11-GTstudy) 固定在 `a22cd4896c35803723ffbbda306599913bf6840b`。旧镜像为 [Surge v10](https://classical-education-20261201-v10-gtstudy.surge.sh/) 和 [Vercel v10](https://classical-education-20261201-v10-gtstudy.vercel.app/)。
 
 ## v10 更新
 
@@ -57,7 +69,7 @@ DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，
 更新前 v7 保存为 tag/release：`v7-snapshot-20261114-before-GTstudy`，原提交 `2d189eab452931d33c7992d03e6967a20d5b6ccc`。
 可从 Releases 下载完整源码，或在新分支检出标签；重新构建后再部署。不要强制覆盖历史。
 
-构建：`python build.py`。将五个页面及所需静态资源同步生成到 `public/` 和 `docs/`。短片素材已纳入源码；若需重制，使用 `python media/make_garden.py`（Pillow、FFmpeg、Noto CJK）。
+构建：`python build.py`。将六个页面及所需静态资源同步生成到 `public/` 和 `docs/`。短片素材已纳入源码；若需重制，使用 `python media/make_garden.py`（Pillow、FFmpeg、Noto CJK）。
 GitHub Pages 从 main 分支 /docs 发布。Surge 发布 public；Vercel 使用现有项目、静态输出 public。
 Surge/Vercel 本次通过 API 发布，并未配置 Git 自动部署。凭据不在仓库中。
 验证记录见 [QA.md](QA.md)。

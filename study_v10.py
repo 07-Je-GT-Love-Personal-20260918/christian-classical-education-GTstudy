@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from scripture import link_scripture
+from lat import table
 
 CCI = 'https://ccifellowship.org/books/book-of-praise'
 CREEDS = [
@@ -96,7 +97,12 @@ def render_creed_hall():
         for key, (name, slug, where, focus) in zip(("heidelberg", "belgic", "dort"), FORMS, strict=True))
     return dict(id='creed-hall', eyebrow='三大信经 · 三项联合信条', title='认信与背诵',
         lead='先记创造、救赎与盼望，再用三一和基督二性的表达校准复述。',
-        body='<div class="study-verdicts">'+''.join(cards)+'</div><h3>三项联合信条阅读路径</h3><ul class="confession-path">'+forms+'</ul>'
+        body='<div class="study-verdicts">'+''.join(cards)+'</div><h3>三份信经怎样互相照明</h3>'
+        +table(['信经','阅读问题','把握重点'],[
+            ('使徒信经','受洗者怎样简明宣认？','沿父、子、圣灵复述，从创造到身体复活。'),
+            ('尼西亚信经','我们为何与父同样敬拜子？','读325与381年的会议背景，看子与父同质、受生非受造怎样保护救赎的告白。CCI 文本承接包含“和子”的西方传统。'),
+            ('亚他那修信经','一与三怎样分别陈述？','一神性、三个位格。道成肉身后一位基督具完整神性和人性。'),
+        ])+'<h3>三项联合信条阅读路径</h3><ul class="confession-path">'+forms+'</ul>'
 )
 
 def load_cci():
@@ -114,11 +120,11 @@ def load_cci():
     return documents
 
 DOCK = """<nav class="reading-dock creed-dock" aria-label="阅读快捷导航"><div><button type="button" data-history="back" title="返回" aria-label="返回">‹</button><button type="button" data-history="forward" title="前进" aria-label="前进">›</button><a href="#top" title="顶部" aria-label="顶部">↑</a><a href="#pageBottom" title="底部" aria-label="底部">↓</a><a href="./" title="主页" aria-label="主页">⌂</a></div></nav>"""
-READER_SCRIPT = """document.querySelectorAll('[data-history]').forEach(button=>button.addEventListener('click',()=>history[button.dataset.history]()));document.querySelector('[data-print]')?.addEventListener('click',()=>print());"""
+READER_SCRIPT = """document.querySelectorAll('[data-history]').forEach(button=>button.addEventListener('click',()=>history[button.dataset.history]()));document.querySelector('[data-print]')?.addEventListener('click',()=>print());function openReference(){const panel=document.getElementById(location.hash.slice(1));if(panel?.matches('details'))panel.open=true}addEventListener('hashchange',openReference);openReference();"""
 
 def reader_page(title, body, sources, verse_data):
-    return link_scripture(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · 自由教育传统</title><link rel="stylesheet" href="reader.css"><script defer src="verse-card.js"></script></head>
-<body class="creed-reading"><main id="top"><a class="creed-back" href="index.html#creed-hall">← 返回认信与背诵</a><h1>{title}</h1>{body}
+    return link_scripture(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · 自由教育传统</title><script>try{{document.documentElement.classList.toggle("dark",localStorage.getItem("cce-theme")==="dark")}}catch{{}}</script><link rel="stylesheet" href="reader.css"><script defer src="verse-card.js"></script></head>
+<body class="creed-reading"><main id="top"><a class="creed-back" href="study.html#creed-hall">← 返回认信与背诵</a><h1>{title}</h1>{body}
 <footer id="pageBottom">{source_footer('来源与版本说明', sources)}</footer></main>{DOCK}
 <script type="application/json" id="verseData">{verse_data}</script><script>{READER_SCRIPT}</script></body></html>""")
 

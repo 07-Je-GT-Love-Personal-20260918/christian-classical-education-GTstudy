@@ -7,7 +7,7 @@
       !heading.closest('.culture-card,.book-card,.study-memory,.study-verdicts,.culture-lens'));
     const broad = suitable.filter(heading => heading.matches('h3'));
     const headings = (broad.length >= 3 ? broad : suitable).slice(0, 6);
-    const trimHeading = heading => (heading.querySelector('.heading-number')?.nextSibling?.textContent ?? heading.textContent).trim();
+    const trimHeading = heading => heading.textContent.trim();
     const fallback = (section.querySelector('.lead')?.textContent ?? '').trim();
     return headings.length ? headings.map(heading => {
       let nearby = heading.nextElementSibling;

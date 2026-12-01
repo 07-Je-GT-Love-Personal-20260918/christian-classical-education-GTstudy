@@ -13,13 +13,33 @@ let font=Number(read('cce-font'))||17;font=Math.max(16,Math.min(21,font));if(rea
 $('#fontToggle').addEventListener('click',()=>{font=font>=21?16:font+1;document.documentElement.style.setProperty('--body-size',font+'px');save('cce-font',String(font));$('#fontToggle').textContent='字 '+font});
 const sections=$$('main .section');const nav=$('#toc');
 function tocEntry(id,title,path){const a=document.createElement('a'),n=document.createElement('span'),t=document.createElement('span');a.href='#'+id;a.dataset.number=path;a.dataset.depth=String(path.split('.').length);if(a.dataset.depth!=='1')a.className='sub depth-'+a.dataset.depth;n.className='toc-number';n.textContent=path;t.className='toc-text';t.textContent=title;a.append(n,t);nav.append(a)}
-sections.forEach((s,index)=>{const root=String(index+1),stack=[{level:2,path:root,children:0}];tocEntry(s.id,s.querySelector('h2').textContent,root);s.querySelectorAll('h3,h4,h5').forEach((h,i)=>{if(h.closest('.time-card,.qa,.source-list,.place-info,.chapter-group'))return;const level=Number(h.tagName.slice(1));while(stack.length>1&&stack.at(-1).level>=level)stack.pop();const parent=stack.at(-1),path=parent.path+'.'+(++parent.children);stack.push({level,path,children:0});h.id=h.id||s.id+'-sub-'+i;tocEntry(h.id,h.textContent,path);const badge=document.createElement('span');badge.className='heading-number';badge.textContent=path+' ';h.prepend(badge)})});
+const sectionsById=new Map(sections.map(section=>[section.id,section]));
+DATA.chapters.forEach(([chapter,title,entries],chapterIndex)=>{
+  const group=String(chapterIndex+1);
+  tocEntry('chapter-'+chapter,title,group);
+  entries.forEach(([id,label],index)=>{
+    const section=sectionsById.get(id),root=group+'.'+(index+1);
+    tocEntry(id,label,root);
+    let branch=0,leaf=0;
+    section.querySelectorAll('h3,h4,h5').forEach((heading,i)=>{
+      if(heading.closest('.time-card,.qa,.source-list,.place-info,.chapter-group'))return;
+      heading.id=heading.id||id+'-sub-'+i;
+      if(heading.matches('h3')){
+        branch++;leaf=0;
+        tocEntry(heading.id,heading.textContent,root+'.'+branch);
+      }else if(heading.matches('h4')&&branch){
+        tocEntry(heading.id,heading.textContent,root+'.'+branch+'.'+(++leaf));
+      }
+    });
+  });
+});
 const tocLinks=$$('#toc a'),collapsed=new Set();
 for(const [index,a] of tocLinks.entries()){const row=document.createElement('div');row.className='toc-row';a.before(row);row.append(a);const path=a.dataset.number,hasChildren=tocLinks[index+1]?.dataset.number.startsWith(path+'.');if(hasChildren){const b=document.createElement('button');b.className='toc-fold';b.dataset.branch=path;b.textContent='▾';b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','折叠 '+a.textContent);b.addEventListener('click',()=>{const depth=$('#tocDepth');if(Number(a.dataset.depth)>=Number(depth.value)){depth.value=String(Number(a.dataset.depth)+1);collapsed.delete(path)}else if(collapsed.has(path)){collapsed.delete(path)}else{collapsed.add(path)}renderToc()});row.append(b)}}
 function renderToc(){const depth=Number($('#tocDepth').value);for(const a of tocLinks){const path=a.dataset.number,hide=Number(a.dataset.depth)>depth||[...collapsed].some(p=>path.startsWith(p+'.'));a.hidden=hide;a.parentElement.hidden=hide}$$('.toc-fold').forEach(b=>{const shut=collapsed.has(b.dataset.branch)||b.dataset.branch.split('.').length>=depth;b.textContent=shut?'▸':'▾';b.setAttribute('aria-expanded',String(!shut));b.setAttribute('aria-label',(shut?'展开 ':'折叠 ')+b.previousElementSibling.textContent)})}
 $('#tocDepth').addEventListener('change',renderToc);
-$('#tocCollapse').addEventListener('click',()=>{$$('.toc-fold').forEach(b=>{if(b.dataset.branch.includes('.'))collapsed.add(b.dataset.branch)});renderToc()});
+$('#tocCollapse').addEventListener('click',()=>{collapsed.clear();$('#tocDepth').value='2';renderToc()});
 $('#tocExpand').addEventListener('click',()=>{collapsed.clear();$('#tocDepth').value='4';renderToc()});
+renderToc();
 function headerVisible(show){document.body.classList.toggle('header-hidden',!show);$('#pageHeader').hidden=!show;$('#headerShow').hidden=show;save('cce-header-hidden',String(!show));window.requestAnimationFrame(()=>measureHeader())}
 function measureHeader(){document.documentElement.style.setProperty('--header-height',document.body.classList.contains('header-hidden')?'0px':$('#pageHeader').getBoundingClientRect().height+'px')}
 $('#headerHide').addEventListener('click',()=>{headerVisible(false);$('#headerShow').focus()});$('#headerShow').addEventListener('click',()=>{headerVisible(true);$('#headerHide').focus()});
@@ -34,17 +54,28 @@ grip.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].
 window.addEventListener('resize',()=>{setWidth(Number(grip.getAttribute('aria-valuenow')));measureHeader()});
 if('ResizeObserver'in window)new ResizeObserver(measureHeader).observe($('#pageHeader'));
 headerVisible(read('cce-header-hidden')!=='true');
-const bookCards=$$('.book-card');
-function filterBooks(){const q=$('#bookSearch').value.trim().toLowerCase(),lang=$('#bookLanguage').value;bookCards.forEach(c=>c.hidden=!(c.textContent.toLowerCase().includes(q)&&(lang==='all'||c.dataset.cn===lang)));$$('.book-category').forEach(c=>c.hidden=!Array.from(c.querySelectorAll('.book-card')).some(b=>!b.hidden));$('#bookStatus').textContent='显示 '+bookCards.filter(c=>!c.hidden).length+' / '+bookCards.length+' 项书目。';}
+const bookCards=$$('.book-card');let bookIndex;
+function filterBooks(){const q=$('#bookSearch').value.trim().toLowerCase(),lang=$('#bookLanguage').value;if(q&&!bookIndex)bookIndex=new Map(bookCards.map(c=>[c,c.textContent.toLowerCase()]));bookCards.forEach(c=>c.hidden=!((!q||bookIndex.get(c).includes(q))&&(lang==='all'||c.dataset.cn===lang)));$$('.book-category').forEach(c=>c.hidden=!Array.from(c.querySelectorAll('.book-card')).some(b=>!b.hidden));$('#bookStatus').textContent='显示 '+bookCards.filter(c=>!c.hidden).length+' / '+bookCards.length+' 项书目。';}
 function resetBooks(){$('#bookSearch').value='';$('#bookLanguage').value='all';filterBooks()}
 $('#bookSearch').addEventListener('input',filterBooks);$('#bookLanguage').addEventListener('change',filterBooks);$('#bookReset').addEventListener('click',resetBooks);resetBooks();
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.closest('.book-category'))resetBooks()}});
 nav.addEventListener('click',e=>{if(e.target.closest('a')&&mobile.matches)toc(false)});
-const links=$$('#toc a:not(.sub)');
+function openTarget(){
+  if(!location.hash)return;
+  let id;
+  try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+  const target=document.getElementById(id);
+  if(!target)return;
+  const disclosure=target.closest('details')||target.querySelector('.reading-appendix');
+  if(disclosure)disclosure.open=true;
+}
+addEventListener('hashchange',openTarget);
+openTarget();
+const links=$$('#toc a[data-depth="2"]');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('current',a.hash==='#'+e.target.id))}})},{rootMargin:'-15% 0px -70% 0px'});sections.forEach(s=>observer.observe(s))}
 let progressPending=false;
 function progress(){const h=document.documentElement,d=h.scrollHeight-h.clientHeight;$('#progress').style.transform='scaleX('+(d>0?h.scrollTop/d:0)+')';progressPending=false}
-window.addEventListener('scroll',()=>{if(!progressPending){progressPending=true;window.requestAnimationFrame(progress)}},{passive:true});progress();
+if(!CSS.supports('animation-timeline:scroll()'))window.addEventListener('scroll',()=>{if(!progressPending){progressPending=true;window.requestAnimationFrame(progress)}},{passive:true});
 $('#backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 let memoryIndex=0;function renderMemory(){const t=DATA.recall[memoryIndex];$('#memoryCount').textContent=(memoryIndex+1)+' / '+DATA.recall.length;$('#memoryQuestion').textContent=t[0];$('#memoryAnswer').textContent=t[1];$('#memoryAnswer').hidden=true;$('#revealMemory').textContent='查看答案';$('#revealMemory').setAttribute('aria-expanded','false')}
 $('#revealMemory').addEventListener('click',()=>{const a=$('#memoryAnswer');a.hidden=!a.hidden;$('#revealMemory').textContent=a.hidden?'查看答案':'收起答案';$('#revealMemory').setAttribute('aria-expanded',String(!a.hidden))});
@@ -56,8 +87,8 @@ function stopLearn(){clearInterval(learnTimer);learnTimer=null;$('#learnPlay').t
 $$('[data-learn]').forEach(b=>b.addEventListener('click',()=>{stopLearn();learnStep(Number(b.dataset.learn))}));
 $('#learnPlay').addEventListener('click',()=>{if(learnTimer){stopLearn();return}learnStep(0);$('#learnPlay').textContent='Ⅱ 暂停';$('#learnPlay').setAttribute('aria-pressed','true');learnTimer=setInterval(()=>{if(learnIndex===3){stopLearn();return}learnStep(learnIndex+1)},5000)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLearn()});
-const searchSections=sections.filter(s=>s.id!=='reading'&&s.id!=='sources');const searchIndex=new Map(searchSections.map(s=>[s,s.textContent.toLowerCase()]));
-$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),out=$('#searchResults');out.replaceChildren();if(q.length<1){$('#searchStatus').textContent='输入关键词，如“三艺”“课程”“恩典”。';return}const results=searchSections.filter(s=>searchIndex.get(s).includes(q));$('#searchStatus').textContent='找到 '+results.length+' 个相关章节';results.forEach(s=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;li.append(a);out.append(li)})});
+const searchSections=sections.filter(s=>s.id!=='reading'&&s.id!=='sources');let searchIndex;
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),out=$('#searchResults');out.replaceChildren();if(q.length<1){$('#searchStatus').textContent='输入关键词，如“三艺”“课程”“恩典”。';return}searchIndex??=new Map(searchSections.map(s=>[s,s.textContent.toLowerCase()]));const results=searchSections.filter(s=>searchIndex.get(s).includes(q));$('#searchStatus').textContent='找到 '+results.length+' 个相关章节';results.forEach(s=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;li.append(a);out.append(li)})});
 let treeIndex=0,treeTimer=null;
 function treeStep(i){treeIndex=i;$$('[data-tree]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tree)===i)));$('#treeDetail').textContent=DATA.tree[i][3]}
 function stopTree(){clearInterval(treeTimer);treeTimer=null;$('#treePlay').textContent='▶ 沿树读一遍';$('#treePlay').setAttribute('aria-pressed','false')}
