@@ -1,15 +1,28 @@
 # 基督教古典教育 · 自由教育传统 · GTstudy
 
-当前发布标识：**classical-education-20261130-v9-GTstudy**（2026-11-30，Asia/Taipei）。
+当前发布标识：**classical-education-20261201-v10-GTstudy**（2026-12-01，Asia/Taipei）。
 
 ## 公开地址
 
 - GitHub Pages：https://07-je-gt-love-personal-20260918.github.io/christian-classical-education-GTstudy/
-- Surge：https://classical-education-20261130-v9-gtstudy.surge.sh/
-- Vercel：https://classical-education-20261130-v9-gtstudy.vercel.app/
+- Surge：https://classical-education-20261201-v10-gtstudy.surge.sh/
+- Vercel：https://classical-education-20261201-v10-gtstudy.vercel.app/
 - 源码：https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy
 
 DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，不创建替代仓库。
+
+## v10 更新
+
+- 23 个学习区段，22 组可展开的图标记忆地图。图标卡、关系链、分支图、对照表和主动回忆可原位切换。
+- 六地地图支持点击地理标点，并按年代与制度、语言与社会、中文课堂三个角度查看。新增课堂证据工作坊、四幕视频、字幕及文字稿。
+- 三份清洁版信经与三项联合信条原典库。文字、标点和脚注采用同组织 [three-creeds-GTstudy](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/tree/c263eba5b23fbb4ede3714a8e5d272cf31eaf24f) 已校对的 CCI 2015 中文版。用户此前确认公开使用许可；公开发布不改变译文版权。构建核对六份原典的 232 个单元和两组 SHA-256。释义、回忆题及编校说明放在正文之后。
+- 全站经文卡支持同节、连续节、跨章、整章及连续引文。沿用 v9 已内置的简体上帝版摘录。其余引用在卡内按需加载信望爱承载的《和合本修订版 2010》繁体上帝版，并保留来源入口。在线内容受网络可用性影响。
+- 目录默认二级，可逐级展开，本页内原生跳转。右下角工具一列排列，支持历史导航、顶部、底部、首页、目录和笔记。保留 v9 笔记导入导出，并按原段文字恢复位置。
+- 记忆图按展开生成。首页只请求首屏文档，地图和视频按需加载，过渡集中在局部，并尊重系统减少动态效果的设定。
+
+## v9 恢复点
+
+[v9-snapshot-20261201-before-v10-GTstudy](https://github.com/07-Je-GT-Love-Personal-20260918/christian-classical-education-GTstudy/releases/tag/v9-snapshot-20261201-before-v10-GTstudy) 固定在 `58b13350a0f30e6ff98d4c1c13de98cc518e77ce`。该提交是本次升级前远端 main 的实际状态。旧镜像为 [Surge v9](https://classical-education-20261130-v9-gtstudy.surge.sh/) 和 [Vercel v9](https://classical-education-20261130-v9-gtstudy.vercel.app/)。
 
 ## v9 更新
 
@@ -44,7 +57,7 @@ DNS 域名统一小写 gtstudy。沿用原仓库 ID 1415369239，仅重命名，
 更新前 v7 保存为 tag/release：`v7-snapshot-20261114-before-GTstudy`，原提交 `2d189eab452931d33c7992d03e6967a20d5b6ccc`。
 可从 Releases 下载完整源码，或在新分支检出标签；重新构建后再部署。不要强制覆盖历史。
 
-构建：`python build.py`。生成 `public/index.html` 与 `docs/index.html`，二者相同。
+构建：`python build.py`。将五个页面及所需静态资源同步生成到 `public/` 和 `docs/`。短片素材已纳入源码；若需重制，使用 `python media/make_garden.py`（Pillow、FFmpeg、Noto CJK）。
 GitHub Pages 从 main 分支 /docs 发布。Surge 发布 public；Vercel 使用现有项目、静态输出 public。
 Surge/Vercel 本次通过 API 发布，并未配置 Git 自动部署。凭据不在仓库中。
 验证记录见 [QA.md](QA.md)。
@@ -52,7 +65,7 @@ Surge/Vercel 本次通过 API 发布，并未配置 Git 自动部署。凭据不
 ## 内容边界
 
 主读 Kevin Clark 与 Ravi Jain 的《自由教育传统》。已有资料支持范式和目录解读，但没有全书正文，不声称逐页重建原著。31 项书目不是所有相关出版物的穷尽目录。未确认的译者、中文版本及年份明确标注。
-本版未制作视频文件；动态图与交互采用本地 SVG/CSS/JavaScript，不依赖外部视频加载。
+v10 使用本地 MP4、字幕与海报文件。移动设备及低性能环境仍采用原生滚动和局部动效。
 
 ---
 
